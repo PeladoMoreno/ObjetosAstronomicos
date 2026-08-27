@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objetos Astronómicos</title>
+<style>
+  :root {
+    --bg: #05070f; --bg2: #0b1120; --card: #111827; --txt: #e5e7eb;
+    --muted: #94a3b8; --line: #1f2937; --accent: #7dd3fc; --accent2: #a78bfa;
+    --warn: #fca5a5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--txt);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(124,58,237,.25), transparent 60%),
+      radial-gradient(900px 500px at 10% 10%, rgba(56,189,248,.18), transparent 55%),
+      var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  .stars {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 20%, #cbd5e1, transparent),
+      radial-gradient(1px 1px at 35% 85%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 60%, #e2e8f0, transparent),
+      radial-gradient(1px 1px at 15% 60%, #fff, transparent);
+    opacity: .5;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 18px 70px; }
+
+  header { text-align: center; padding: 60px 10px 24px; }
+  header h1 {
+    margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: .02em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { color: var(--muted); margin: 10px 0 0; font-size: 1.05rem; }
+
+  nav {
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; padding: 12px; margin: 8px 0 30px;
+    background: rgba(5,7,15,.75); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); border-radius: 0 0 14px 14px;
+  }
+  nav a {
+    color: var(--txt); text-decoration: none; font-size: .9rem; font-weight: 600;
+    padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+    transition: .15s;
+  }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+  section { margin: 0 0 56px; scroll-margin-top: 70px; }
+  h2 {
+    font-size: 1.7rem; margin: 0 0 6px; display: flex; align-items: center; gap: 12px;
+  }
+  h2 .num { color: var(--accent2); font-variant-numeric: tabular-nums; opacity: .7; }
+  h2 img.logo { height: 34px; width: auto; border-radius: 6px; }
+  .sub { color: var(--muted); font-size: .95rem; margin: 0 0 14px; }
+
+  figure { margin: 16px 0; }
+  figure img {
+    width: 100%; height: auto; display: block; border-radius: 14px;
+    border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: 8px; text-align: center; }
+
+  .card {
+    background: linear-gradient(180deg, rgba(17,24,39,.9), rgba(11,17,32,.9));
+    border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+  }
+  .escala { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+  .escala li {
+    display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: start;
+    padding: 12px 14px; background: rgba(255,255,255,.03); border-radius: 12px;
+    border-left: 3px solid var(--accent);
+  }
+  .escala .tam { font-weight: 800; color: var(--accent); font-size: .98rem; }
+  .escala li:nth-child(3) { border-left-color: #fbbf24; }
+  .escala li:nth-child(3) .tam { color: #fbbf24; }
+  .escala li:nth-child(4), .escala li:nth-child(5) { border-left-color: var(--warn); }
+  .escala li:nth-child(4) .tam, .escala li:nth-child(5) .tam { color: var(--warn); }
+  @media (max-width: 560px) { .escala li { grid-template-columns: 1fr; gap: 4px; } }
+
+  .fuente { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: .85rem; margin: 4px 0 14px; }
+  .destacado {
+    background: rgba(124,58,237,.12); border: 1px solid rgba(167,139,250,.35);
+    border-radius: 14px; padding: 16px 18px; margin-top: 16px;
+  }
+  .destacado b { color: var(--accent2); }
+  .destacado .big { color: var(--warn); font-weight: 800; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding-top: 20px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <header>
+    <h1>🌌 Objetos Astronómicos</h1>
+    <p>Meteoritos, asteroides, agujeros negros y cometas</p>
+  </header>
+
+  <nav>
+    <a href="#meteoritos">☄️ Meteoritos</a>
+    <a href="#asteroides">🪨 Asteroides</a>
+    <a href="#agujeros-negros">🕳️ Agujeros negros</a>
+    <a href="#cometas">💫 Cometas</a>
+  </nav>
+
+  <section id="meteoritos">
+    <h2><span class="num">01</span> Meteoritos</h2>
+    <figure>
+      <img src="img/p1_0.png" alt="Meteorito de hierro en el museo de La Plata">
+      <figcaption>Meteorito (hierro) en el museo de La Plata</figcaption>
+    </figure>
+    <figure>
+      <img src="img/p1_1.png" alt="Tipos de meteoritos: metálico, rocoso y metálico-rocoso">
+      <figcaption>Tipos de meteoritos: metálico, rocoso y metálico-rocoso</figcaption>
+    </figure>
+  </section>
+
+  <section id="asteroides">
+    <h2><span class="num">02</span> Asteroides <img class="logo" src="img/p2_1.png" alt="NASA"></h2>
+    <p class="sub">Fotos de asteroides publicadas por la NASA</p>
+    <figure>
+      <img src="img/p2_0.png" alt="Fotos de asteroides de la NASA">
+    </figure>
+
+    <div class="card">
+      <h3 style="margin:0 0 4px">Peligro de los asteroides en cifras</h3>
+      <p class="sub" style="margin:0">¿Qué tamaño tendrían? ¿Con qué frecuencia aparecen? ¿Qué tan peligrosos serían?</p>
+      <ul class="escala">
+        <li><span class="tam">10 m<br>(30 pies)</span>
+          <span>Chocan contra la Tierra más o menos <b>una vez por década</b>, ocasionando una bola de fuego muy brillante y un fuerte estallido sónico. Pueden romper las ventanas cercanas.</span></li>
+        <li><span class="tam">50 m<br>(160 pies)</span>
+          <span>Impactan más o menos <b>cada mil años</b> y causan devastación en la zona. Pueden o no crear un cráter de impacto.</span></li>
+        <li><span class="tam">140 m<br>(500 pies)</span>
+          <span>Impactan más o menos <b>cada 20.000 años</b>, creando un cráter de 1 a 2 km. Podrían causar muertes en zonas metropolitanas y en varios estados. Los de este tamaño o mayores que se acercan a la órbita terrestre se llaman <b>asteroides potencialmente peligrosos (PHA)</b>.</span></li>
+        <li><span class="tam">1.000 m<br>(3.000 pies)</span>
+          <span>Colisionan más o menos <b>cada 700.000 años</b>, produciendo un cráter de 10 km de ancho. Causaría devastación global y posiblemente el colapso de la civilización.</span></li>
+        <li><span class="tam">10.000 m<br>(seis millas)</span>
+          <span>Colisionan más o menos <b>cada 100 millones de años</b>. Dejan cráteres de 100 km de ancho, causan devastación global y <b>extinciones masivas de vida</b>.</span></li>
+      </ul>
+    </div>
+
+    <figure style="margin-top:22px">
+      <img src="img/p3_0.png" alt="Cráter de Barringer en Arizona">
+      <figcaption>Cráter de Barringer (Arizona), también conocido como cráter del meteoro. Grandes asteroides han chocado con la Tierra en el pasado. — NASA / Amanda Barnett</figcaption>
+    </figure>
+    <a class="fuente" href="https://ciencia.nasa.gov/sistema-solar/datos-sobre-los-asteroides/#hds-sidebar-nav-2" target="_blank" rel="noopener">→ Más información en esta fuente (NASA)</a>
+  </section>
+
+  <section id="agujeros-negros">
+    <h2><span class="num">03</span> Agujeros Negros</h2>
+    <figure>
+      <img src="img/p4_0.png" alt="Primera imagen real de un agujero negro (galaxia M87)">
+      <figcaption><b>Imagen real.</b> La primera imagen de un agujero negro se creó usando observaciones del centro de la galaxia M87 captadas por el Telescopio de Horizonte de Sucesos. Muestra un brillante anillo formado a medida que la luz se dobla por la intensa gravedad del agujero negro, de 6.500 millones de veces la masa del Sol. — Colaboración del Telescopio de Horizonte de Sucesos</figcaption>
+    </figure>
+    <figure>
+      <img src="img/p4_1.png" alt="Simulación numérica de un agujero negro supermasivo">
+      <figcaption><b>Simulación numérica.</b> Muestra cómo un agujero negro supermasivo distorsiona la región estrellada y captura la luz, creando la silueta del agujero negro. — Centro de Vuelo Espacial Goddard de la NASA; imagen de fondo ESA/Gaia/DPAC</figcaption>
+    </figure>
+  </section>
+
+  <section id="cometas">
+    <h2><span class="num">04</span> Cometas</h2>
+    <p class="sub">Fotos reales de cometas</p>
+    <figure>
+      <img src="img/p5_0.png" alt="Cometa visto desde Gran Canaria, España">
+      <figcaption>Desde Gran Canaria, España, se pudo ver este cometa en días pasados. — REUTERS</figcaption>
+    </figure>
+    <figure>
+      <img src="img/p5_1.png" alt="Cometa C/2023 A3 Tsuchinshan-ATLAS">
+    </figure>
+    <div class="meta">
+      <span>📅 11 octubre 2024</span>
+      <span>🔄 Actualizado 13 octubre 2024</span>
+      <span>⏱️ Tiempo de lectura: 5 min</span>
+    </div>
+    <div class="destacado">
+      <p style="margin:0 0 8px"><b>Su nombre técnico —C/2023 A3 Tsuchinshan-ATLAS—</b> es muy largo, pero el apodo que le han dado los científicos describe de qué se trata: “el cometa del siglo”.</p>
+      <p style="margin:0">Este objeto cósmico luminoso entró en su mejor fase de visibilidad en el cielo a partir del <b>12 de octubre</b>. Y si alguien se lo perdió, tendrá que <span class="big">esperar 80.000 años más</span>.</p>
+    </div>
+  </section>
+
+  <footer>Contenido: “Objetos Astronómicos”. Imágenes: NASA / ESA / EHT / REUTERS y otras fuentes citadas.</footer>
+</div>
+</body>
+</html>
